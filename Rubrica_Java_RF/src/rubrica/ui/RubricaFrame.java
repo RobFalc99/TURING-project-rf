@@ -47,8 +47,8 @@ public class RubricaFrame extends JFrame{
 
         //Listeners
         nuovoBtn.addActionListener(e -> this.nuovaPersonaInRubrica());
-        nuovoBtn.addActionListener(e -> this.modificaPersonaInRubrica());
-        nuovoBtn.addActionListener(e -> this.eliminaPersonaInRubrica());
+        modificaBtn.addActionListener(e -> this.modificaPersonaInRubrica());
+        eliminaBtn.addActionListener(e -> this.eliminaPersonaInRubrica());
 
         this.aggiornaTabellaRubrica();
 
