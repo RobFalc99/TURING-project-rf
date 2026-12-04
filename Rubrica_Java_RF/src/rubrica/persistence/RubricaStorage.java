@@ -2,6 +2,7 @@ package rubrica.persistence;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 import java.util.Vector;
@@ -14,11 +15,11 @@ public class RubricaStorage {
 
     public Vector<Persona> carica(){
         Vector<Persona> lista = new Vector<>();
-        if (!file.exists()){
+        if (!this.file.exists()){
             return lista;
         }
 
-        try (Scanner scanner = new Scanner(file, StandardCharsets.UTF_8)){
+        try (Scanner scanner = new Scanner(this.file, StandardCharsets.UTF_8)){
             while(scanner.hasNextLine()){
                 String line = scanner.nextLine().trim();
                 if(line.isBlank()){
@@ -46,6 +47,17 @@ public class RubricaStorage {
             return lista;
         } catch (IOException e) {
             return lista;
+        }
+    }
+
+    public void salva(Vector<Persona> persone){
+        try (PrintStream pS = new PrintStream(this.file, StandardCharsets.UTF_8)){
+            for(Persona p : persone){
+                pS.println(p.getNome()+';'+p.getCognome()+';'+p.getIndirizzo()+';'+p.getTelefono()+';'+p.getEta());
+            }
+        } catch (IOException e) {
+            System.err.println("File not found!");
+            return;
         }
     }
 
