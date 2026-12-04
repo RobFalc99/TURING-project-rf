@@ -26,7 +26,7 @@ public class RubricaFrame extends JFrame{
         this.rubrica = new Rubrica();
         setLayout(new BorderLayout(10, 10));
 
-        String[] colonne = {"Nome", "Cognome", "Indirizzo", "Telefono", "Età"};
+        String[] colonne = {"Nome", "Cognome", "Telefono"};
         this.tableModel = new DefaultTableModel(colonne, 0) {
             @Override
             public boolean isCellEditable(int row, int column){
@@ -67,7 +67,7 @@ public class RubricaFrame extends JFrame{
         tableModel.setRowCount(0);
 
         for (Persona p : rubrica.getPersone()){
-            tableModel.addRow(new Object[]{p.getNome(), p.getCognome(), p.getIndirizzo(), p.getTelefono(), p.getEta()});
+            tableModel.addRow(new Object[]{p.getNome(), p.getCognome(), p.getTelefono()});
         }
     }
 
