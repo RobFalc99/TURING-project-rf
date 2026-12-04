@@ -11,7 +11,15 @@ import rubrica.model.Persona;
 
 public class RubricaStorage {
 
-    private final File file = new File("informazioni.txt");
+    private final File file;
+
+    public RubricaStorage(String path) {
+        this.file = new File(path);
+    }
+
+    public RubricaStorage() {
+        this.file = new File("informazioni.txt");
+    }
 
     public Vector<Persona> carica(){
         Vector<Persona> lista = new Vector<>();
