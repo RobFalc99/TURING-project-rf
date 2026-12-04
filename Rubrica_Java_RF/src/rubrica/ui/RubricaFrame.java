@@ -114,7 +114,7 @@ public class RubricaFrame extends JFrame{
 
         Persona selectedP = rubrica.getPersone().get(row);
 
-        int scelta = JOptionPane.showConfirmDialog(this, "Eliminare la persona " + selectedP.toString() + "?", "SI", JOptionPane.YES_NO_OPTION);
+        int scelta = JOptionPane.showConfirmDialog(this, "Eliminare la persona " + selectedP.getNome().toUpperCase() + " " + selectedP.getCognome().toUpperCase() + "?", "Conferma eliminazione", JOptionPane.YES_NO_OPTION);
 
         if (scelta == JOptionPane.YES_OPTION){
             rubrica.elimina(selectedP);
