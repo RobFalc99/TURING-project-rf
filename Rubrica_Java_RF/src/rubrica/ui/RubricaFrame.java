@@ -39,9 +39,11 @@ public class RubricaFrame extends JFrame{
         JButton modificaBtn = new JButton("Modifica Persona selezionata");
         JButton eliminaBtn = new JButton("Elimina Persona selezionata");
 
-        buttonPanel.add(nuovoBtn, BorderLayout.SOUTH);
-        buttonPanel.add(modificaBtn, BorderLayout.SOUTH);
-        buttonPanel.add(eliminaBtn, BorderLayout.SOUTH);
+        buttonPanel.add(nuovoBtn);
+        buttonPanel.add(modificaBtn);
+        buttonPanel.add(eliminaBtn);
+
+        this.add(buttonPanel, BorderLayout.SOUTH);
 
         //Listeners
         nuovoBtn.addActionListener(e -> this.nuovaPersonaInRubrica());
