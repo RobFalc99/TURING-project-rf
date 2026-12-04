@@ -1,10 +1,11 @@
 import javax.swing.SwingUtilities;
-import rubrica.ui.RubricaFrame;
+
+import rubrica.ui.LoginFrame;
 
 public class App {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            new RubricaFrame().setVisible(true);
+            new LoginFrame().setVisible(true);
         });
     }
 }
