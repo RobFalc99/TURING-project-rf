@@ -4,6 +4,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Scanner;
 import java.util.Vector;
 
@@ -11,61 +13,82 @@ import rubrica.model.Persona;
 
 public class RubricaStorage {
 
-    private final File file;
+    private final File dir;
 
-    public RubricaStorage(String path) {
-        this.file = new File(path);
+    public RubricaStorage(String dirPath) {
+        this.dir = new File(dirPath);
     }
 
     public RubricaStorage() {
-        this.file = new File("informazioni.txt");
+        this("informazioni");
     }
 
     public Vector<Persona> carica(){
         Vector<Persona> lista = new Vector<>();
-        if (!this.file.exists()){
+
+        if (!this.dir.exists() || !this.dir.isDirectory()){
             return lista;
         }
 
-        try (Scanner scanner = new Scanner(this.file, StandardCharsets.UTF_8)){
-            while(scanner.hasNextLine()){
-                String line = scanner.nextLine().trim();
-                if(line.isBlank()){
-                    continue;
-                }
-                String[] campi = line.split(";", -1);
-                if (campi.length == 5){
-                    String nome = campi[0].trim();
-                    String cognome = campi[1].trim();
-                    String indirizzo = campi[2].trim();
-                    String telefono = campi[3].trim();
+        File[] files = this.dir.listFiles((d, name) -> name.toLowerCase().endsWith(".txt"));
+        if (files == null) {
+            return lista;
+        }
+        Arrays.sort(files, Comparator.comparing(File::getName));
 
-                    String etaString = campi[4].trim();
-                    int eta;
-                    try {
-                        eta = Integer.parseInt(etaString);
-                    } catch (NumberFormatException e) {
+        for (File file : files){
+            try (Scanner scanner = new Scanner(file, StandardCharsets.UTF_8)){
+                while(scanner.hasNextLine()){
+                    String line = scanner.nextLine().trim();
+                    if(line.isBlank()){
                         continue;
                     }
+                    String[] campi = line.split(";", -1);
+                    if (campi.length == 5){
+                        String nome = campi[0].trim();
+                        String cognome = campi[1].trim();
+                        String indirizzo = campi[2].trim();
+                        String telefono = campi[3].trim();
 
-                    lista.add(new Persona(nome, cognome, indirizzo, telefono, eta));
+                        String etaString = campi[4].trim();
+                        int eta;
+                        try {
+                            eta = Integer.parseInt(etaString);
+                        } catch (NumberFormatException e) {
+                            continue;
+                        }
+
+                        lista.add(new Persona(nome, cognome, indirizzo, telefono, eta));
+                    }
                 }
+            } catch (IOException e) {
+                continue;
             }
-
-            return lista;
-        } catch (IOException e) {
-            return lista;
         }
+
+        return lista;
+
     }
 
     public void salva(Vector<Persona> persone){
-        try (PrintStream pS = new PrintStream(this.file, StandardCharsets.UTF_8)){
-            for(Persona p : persone){
-                pS.println(p.getNome()+';'+p.getCognome()+';'+p.getIndirizzo()+';'+p.getTelefono()+';'+p.getEta());
+        if (!this.dir.exists()){
+            this.dir.mkdirs();
+        }
+        File[] vecchi = this.dir.listFiles((d, name) -> name.toLowerCase().endsWith(".txt"));
+        if (vecchi != null) {
+            for (File f : vecchi) {
+                f.delete();
             }
-        } catch (IOException e) {
-            System.err.println("File not found!");
-            return;
+        }
+
+        for (Persona p : persone){
+            File target = new File(this.dir, p.getNome() + "-" + p.getCognome() + ".txt");
+            try (PrintStream pS = new PrintStream(target, StandardCharsets.UTF_8)){
+                pS.println(p.getNome()+';'+p.getCognome()+';'+p.getIndirizzo()+';'+p.getTelefono()+';'+p.getEta());
+            } catch (IOException e) {
+                System.err.println("Errore in scrittura file!");
+            }
+
         }
     }
 
