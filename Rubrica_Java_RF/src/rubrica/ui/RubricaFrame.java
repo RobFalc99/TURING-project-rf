@@ -27,7 +27,12 @@ public class RubricaFrame extends JFrame{
         setLayout(new BorderLayout(10, 10));
 
         String[] colonne = {"Nome", "Cognome", "Indirizzo", "Telefono", "Età"};
-        this.tableModel = new DefaultTableModel(colonne, 0);
+        this.tableModel = new DefaultTableModel(colonne, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column){
+                return false;
+            }
+        };
 
         this.table = new JTable(this.tableModel);
         this.table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
