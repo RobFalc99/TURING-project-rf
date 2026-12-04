@@ -12,6 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.JToolBar;
 
 import rubrica.model.Persona;
 
@@ -63,14 +64,23 @@ public class EditorPersonaDialog extends JDialog{
 
         add(formPanel, BorderLayout.CENTER);
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        JButton salvaBtn = new JButton("SALVA");
-        JButton annullaBtn = new JButton("ANNULLA");
+        //JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JToolBar toolBar = new JToolBar();
+        toolBar.setFloatable(false);
 
-        buttonPanel.add(salvaBtn);
-        buttonPanel.add(annullaBtn);
+        JButton salvaBtn = new JButton("SALVA", IconHelpers.caricaIcona("/resources/salva.png"));
+        JButton annullaBtn = new JButton("ANNULLA", IconHelpers.caricaIcona("/resources/annulla.png"));
 
-        add(buttonPanel, BorderLayout.SOUTH);
+        salvaBtn.setToolTipText("Salva modifiche");
+        salvaBtn.setFocusable(false);
+
+        annullaBtn.setToolTipText("Annulla modifiche");
+        annullaBtn.setFocusable(false);
+
+        toolBar.add(salvaBtn);
+        toolBar.add(annullaBtn);
+
+        this.add(toolBar, BorderLayout.NORTH);
 
         //Listeners
         annullaBtn.addActionListener(e ->{

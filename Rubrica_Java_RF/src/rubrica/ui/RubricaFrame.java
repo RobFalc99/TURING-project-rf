@@ -3,12 +3,14 @@ package rubrica.ui;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JToolBar;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
@@ -38,17 +40,25 @@ public class RubricaFrame extends JFrame{
         this.table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         add(new JScrollPane(this.table), BorderLayout.CENTER);
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
+        JToolBar toolBar = new JToolBar();
+        toolBar.setFloatable(false);
 
-        JButton nuovoBtn = new JButton("Aggiungi Persona");
-        JButton modificaBtn = new JButton("Modifica Persona selezionata");
-        JButton eliminaBtn = new JButton("Elimina Persona selezionata");
+        JButton nuovoBtn = new JButton("Nuovo", IconHelpers.caricaIcona("/resources/nuovo.png"));
+        JButton modificaBtn = new JButton("Modifica", IconHelpers.caricaIcona("/resources/modifica.png"));
+        JButton eliminaBtn = new JButton("Elimina", IconHelpers.caricaIcona("/resources/elimina.png"));
 
-        buttonPanel.add(nuovoBtn);
-        buttonPanel.add(modificaBtn);
-        buttonPanel.add(eliminaBtn);
+        nuovoBtn.setToolTipText("Aggiungi una nuova persona");
+        nuovoBtn.setFocusable(false);
+        modificaBtn.setToolTipText("Modifica la persona selezionata");
+        modificaBtn.setFocusable(false);
+        eliminaBtn.setToolTipText("Elimina la persona selezionata");
+        eliminaBtn.setFocusable(false);
 
-        this.add(buttonPanel, BorderLayout.SOUTH);
+        toolBar.add(nuovoBtn);
+        toolBar.add(modificaBtn);
+        toolBar.add(eliminaBtn);
+
+        this.add(toolBar, BorderLayout.NORTH);
 
         //Listeners
         nuovoBtn.addActionListener(e -> this.nuovaPersonaInRubrica());
